@@ -212,12 +212,15 @@ function agregarNuevoEjercicio(nombreEj = '', descansoEj = '90s', videoUrl = '',
             </div>
         </div>
 
-        <!-- Apartado específico para Video del Ejercicio -->
+        <!-- Apartado específico para Video y Enlace del Ejercicio -->
         <input type="hidden" name="ejercicios[${ejIndex}][file_key]" value="video_file_${ejIndex}">
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6; border-radius: 10px; padding: 14px; margin: 12px 0;">
-            <label style="color: #1e40af; font-size: 14px; margin-bottom: 8px; display: block;">
-                <strong>📹 Apartado de Video para este Ejercicio (Subir archivo o pegar enlace):</strong>
-            </label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+                <label style="color: #1e40af; font-size: 14px; margin: 0; display: flex; align-items: center; gap: 6px;">
+                    <strong>📹 Apartado de Vídeo y Enlace para este Ejercicio:</strong>
+                </label>
+                <span style="font-size: 12px; color: #2563eb; background: #dbeafe; padding: 3px 10px; border-radius: 12px; font-weight: 600;">Se mostrará a la derecha junto a Pautas / Notas</span>
+            </div>
             <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-start;">
                 <div style="flex: 1; min-width: 240px;">
                     <span style="font-size: 12px; font-weight: bold; color: #1e40af;">📁 Subir archivo de video (MP4, WEBM, MOV...):</span>
@@ -243,7 +246,7 @@ function agregarNuevoEjercicio(nombreEj = '', descansoEj = '90s', videoUrl = '',
                         <th style="width: 80px; text-align:center;">Serie</th>
                         <th>Peso (kg / lbs)</th>
                         <th>Repeticiones</th>
-                        <th>Notas / RPE</th>
+                        <th>Pautas / Notas</th>
                         <th style="width: 50px; text-align:center;">Quitar</th>
                     </tr>
                 </thead>

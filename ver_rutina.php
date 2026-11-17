@@ -296,13 +296,8 @@ $linkEmail = "mailto:" . urlencode($rutina['cliente_email']) . "?subject=" . url
             <?php $i = 1; foreach ($ejercicios as $ej): ?>
                 <div class="ejercicio-card-view">
                     <h4>
-                        <span style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <span>
                             <?php echo $i; ?>. <?php echo htmlspecialchars($ej['ejercicio']); ?>
-                            <?php if (!empty($ej['video_url'])): ?>
-                                <a href="<?php echo htmlspecialchars($ej['video_url']); ?>" target="_blank" onclick="event.preventDefault(); toggleVideo(<?php echo $i; ?>);" class="btn-video-badge" title="Ver video demostrativo de este ejercicio">
-                                    🎥 Video
-                                </a>
-                            <?php endif; ?>
                         </span>
                         <?php if (!empty($ej['descanso'])): ?>
                             <span style="font-size: 14px; font-weight: normal; background: #e0e7ff; color: #3730a3; padding: 4px 12px; border-radius: 20px;">⏱️ Descanso: <?php echo htmlspecialchars($ej['descanso']); ?></span>
@@ -316,16 +311,37 @@ $linkEmail = "mailto:" . urlencode($rutina['cliente_email']) . "?subject=" . url
                                 <th>Peso</th>
                                 <th>Repeticiones</th>
                                 <th>Pautas / Notas</th>
+                                <th style="width: 175px; text-align: center;">🎥 Vídeo / Enlace</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (!empty($ej['series_desglose']) && count($ej['series_desglose']) > 0): ?>
-                                <?php foreach ($ej['series_desglose'] as $s): ?>
+                            <?php 
+                            $numSeries = (!empty($ej['series_desglose'])) ? count($ej['series_desglose']) : 1;
+                            if (!empty($ej['series_desglose']) && count($ej['series_desglose']) > 0): 
+                                foreach ($ej['series_desglose'] as $sIdx => $s): 
+                            ?>
                                     <tr>
                                         <td style="text-align: center;"><strong style="background: #2563eb; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">Serie <?php echo $s['num_serie']; ?></strong></td>
                                         <td><strong><?php echo htmlspecialchars(!empty($s['peso']) && $s['peso'] !== '0' ? $s['peso'] . ' kg' : 'Peso corporal'); ?></strong></td>
                                         <td><?php echo htmlspecialchars($s['repeticiones']); ?> reps</td>
                                         <td><span style="color: #64748b;"><?php echo htmlspecialchars(!empty($s['notas']) ? $s['notas'] : '-'); ?></span></td>
+                                        
+                                        <?php if ($sIdx === 0): ?>
+                                            <td rowspan="<?php echo $numSeries; ?>" style="text-align: center; vertical-align: middle; background: #f8fafc; border-left: 1px solid #e2e8f0; padding: 10px;">
+                                                <?php if (!empty($ej['video_url'])): ?>
+                                                    <a href="<?php echo htmlspecialchars($ej['video_url']); ?>" target="_blank" onclick="event.preventDefault(); toggleVideo(<?php echo $i; ?>);" class="btn-video-badge" style="background:#e11d48; color:white; padding:6px 14px; border-radius:20px; font-weight:bold; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer;" title="Ver video demostrativo de este ejercicio">
+                                                        🎥 Ver Vídeo
+                                                    </a>
+                                                    <div style="margin-top: 6px;">
+                                                        <a href="<?php echo htmlspecialchars($ej['video_url']); ?>" target="_blank" style="font-size: 11px; color: #2563eb; font-weight: 600; text-decoration: underline; display: inline-block; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="<?php echo htmlspecialchars($ej['video_url']); ?>">
+                                                            🔗 Enlace al vídeo
+                                                        </a>
+                                                    </div>
+                                                <?php else: ?>
+                                                    <span style="color: #94a3b8; font-size: 12px; font-style: italic;">Sin enlace</span>
+                                                <?php endif; ?>
+                                            </td>
+                                        <?php endif; ?>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
@@ -334,6 +350,20 @@ $linkEmail = "mailto:" . urlencode($rutina['cliente_email']) . "?subject=" . url
                                     <td><strong><?php echo htmlspecialchars($ej['peso']); ?> kg</strong></td>
                                     <td><?php echo htmlspecialchars($ej['repeticiones']); ?> reps</td>
                                     <td><span style="color: #64748b;">-</span></td>
+                                    <td style="text-align: center; vertical-align: middle; background: #f8fafc; border-left: 1px solid #e2e8f0; padding: 10px;">
+                                        <?php if (!empty($ej['video_url'])): ?>
+                                            <a href="<?php echo htmlspecialchars($ej['video_url']); ?>" target="_blank" onclick="event.preventDefault(); toggleVideo(<?php echo $i; ?>);" class="btn-video-badge" style="background:#e11d48; color:white; padding:6px 14px; border-radius:20px; font-weight:bold; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                                                🎥 Ver Vídeo
+                                            </a>
+                                            <div style="margin-top: 6px;">
+                                                <a href="<?php echo htmlspecialchars($ej['video_url']); ?>" target="_blank" style="font-size: 11px; color: #2563eb; font-weight: 600; text-decoration: underline; display: inline-block; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                                    🔗 Enlace al vídeo
+                                                </a>
+                                            </div>
+                                        <?php else: ?>
+                                            <span style="color: #94a3b8; font-size: 12px; font-style: italic;">Sin enlace</span>
+                                        <?php endif; ?>
+                                    </td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

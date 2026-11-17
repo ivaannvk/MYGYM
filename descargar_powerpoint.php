@@ -131,7 +131,7 @@ $slidesData = [
             'Arquitectura Multi-Dia: Pestañas para configurar menus rotativos (Dia de Entreno, Dia de Descanso, etc.).',
             'Calculo Reactivo por Gramos: Al indicar la cantidad de gramos, la aplicacion recalcula las macros al instante.',
             'Suma Total en Pantalla: Banner superior que totaliza las calorias, proteinas, carbohidratos y grasas de la dieta.',
-            'Estructuracion de Comidas: Clasificacion clara entre Desayuno, Almuerzo, Comida, Merienda y Cena.',
+            'Estructuracion por Tomas: Bloques independientes para Desayuno, Comida, Merienda y Cena con sus propios alimentos y subtotales.',
             'Prevencion de Errores: Validacion automatica para impedir el envio de planes vacios o incompletos.'
         ]
     ],
@@ -141,10 +141,10 @@ $slidesData = [
         'badge' => 'DEMOSTRACION DEL SISTEMA',
         'items' => [
             'Diseño de Tarjetas Tipo App: Presentacion limpia de cada ejercicio con descansos y series destacadas.',
-            'Reproductor de Video Integrado: Boton interactivo para visualizar la tecnica correcta en el telefono.',
+            'Columna de Video y Enlace: Integrada en la tabla al lado de Pautas/Notas con boton de reproduccion y enlace.',
+            'Reproductor de Video Integrado: Modal interactivo para visualizar la tecnica correcta en el telefono.',
             'Soporte Universal de Video: Reproduce archivos MP4/WEBM locales o incrusta reproductores de YouTube/Drive.',
-            'Tabla Detallada de Cargas: El deportista visualiza con exactitud cuantos kilos debe cargar en cada serie.',
-            'Adaptabilidad Movil: Diseñado para consulta ergonomica con una sola mano durante el entrenamiento.'
+            'Tabla Detallada de Cargas: El deportista visualiza con exactitud cuantos kilos debe cargar en cada serie.'
         ]
     ],
     [

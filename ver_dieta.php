@@ -438,18 +438,44 @@ $linkEmail = "mailto:" . urlencode($dieta['cliente_email']) . "?subject=" . urle
                 </div>
 
                 <?php if (count($comidasAgrDia) > 0): ?>
-                    <?php foreach ($comidasAgrDia as $tipo => $items): ?>
-                        <div class="bloque-comida">
-                            <h4>🍴 <?php echo htmlspecialchars($tipo); ?></h4>
-                            <table style="background: white; border-radius: 8px;">
+                    <?php 
+                    $tomaIcons = [
+                        'Desayuno' => '🥞',
+                        'Media mañana' => '🥪',
+                        'Comida' => '🥗',
+                        'Merienda' => '🍎',
+                        'Cena' => '🍲',
+                        'Snack / Pre-entreno' => '⚡'
+                    ];
+                    foreach ($comidasAgrDia as $tipo => $items): 
+                        $icono = $tomaIcons[$tipo] ?? '🍴';
+                        $subKcal = 0; $subProt = 0; $subCarb = 0; $subGras = 0;
+                        foreach ($items as $it) {
+                            $subKcal += floatval($it['calorias']);
+                            $subProt += floatval($it['proteinas']);
+                            $subCarb += floatval($it['carbohidratos']);
+                            $subGras += floatval($it['grasas']);
+                        }
+                    ?>
+                        <div class="bloque-comida" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #059669; border-radius: 12px; padding: 16px 20px; margin-bottom: 22px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                <h4 style="margin: 0; color: #065f46; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                                    <span><?php echo $icono; ?></span> <?php echo htmlspecialchars($tipo); ?>
+                                </h4>
+                                <span style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;">
+                                    🔥 <?php echo round($subKcal); ?> kcal | 🥩 <?php echo round($subProt, 1); ?>g | 🍚 <?php echo round($subCarb, 1); ?>g | 🥑 <?php echo round($subGras, 1); ?>g
+                                </span>
+                            </div>
+
+                            <table style="background: white; border-radius: 8px; width: 100%;">
                                 <thead>
                                     <tr>
                                         <th>Alimento</th>
-                                        <th>Cantidad</th>
-                                        <th>Calorías</th>
-                                        <th>Proteínas</th>
-                                        <th>Carbos</th>
-                                        <th>Grasas</th>
+                                        <th style="width: 100px;">Cantidad</th>
+                                        <th style="width: 95px;">Calorías</th>
+                                        <th style="width: 85px;">Proteínas</th>
+                                        <th style="width: 85px;">Carbos</th>
+                                        <th style="width: 85px;">Grasas</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -464,6 +490,15 @@ $linkEmail = "mailto:" . urlencode($dieta['cliente_email']) . "?subject=" . urle
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
+                                <tfoot>
+                                    <tr style="background: #f0fdf4; font-weight: bold; border-top: 1px solid #86efac; color: #166534; font-size: 13px;">
+                                        <td colspan="2" style="text-align: right;">Subtotal <?php echo htmlspecialchars($tipo); ?>:</td>
+                                        <td><?php echo round($subKcal, 1); ?> kcal</td>
+                                        <td><?php echo round($subProt, 1); ?> g</td>
+                                        <td><?php echo round($subCarb, 1); ?> g</td>
+                                        <td><?php echo round($subGras, 1); ?> g</td>
+                                    </tr>
+                                </tfoot>
                             </table>
                         </div>
                     <?php endforeach; ?>
