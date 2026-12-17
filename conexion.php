@@ -48,11 +48,23 @@ CREATE TABLE IF NOT EXISTS rutinas (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
+// 2b. Tabla de Días / Sesiones por Rutina (Ej: Día 1 Pierna, Día 2 Torso...)
+$conexion->query("
+CREATE TABLE IF NOT EXISTS rutina_dias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rutina_id INT NOT NULL,
+    nombre_dia VARCHAR(150) NOT NULL DEFAULT 'Día 1',
+    orden INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (rutina_id) REFERENCES rutinas(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+");
+
 // 3. Tabla de Ejercicios por Rutina
 $conexion->query("
 CREATE TABLE IF NOT EXISTS rutina_ejercicios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     rutina_id INT NOT NULL,
+    dia_id INT DEFAULT NULL,
     ejercicio VARCHAR(150) NOT NULL,
     series INT NOT NULL DEFAULT 3,
     repeticiones VARCHAR(60) NOT NULL DEFAULT '10',
@@ -63,6 +75,11 @@ CREATE TABLE IF NOT EXISTS rutina_ejercicios (
     FOREIGN KEY (rutina_id) REFERENCES rutinas(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
+
+$checkRutDiaCol = $conexion->query("SHOW COLUMNS FROM rutina_ejercicios LIKE 'dia_id'");
+if ($checkRutDiaCol && $checkRutDiaCol->num_rows == 0) {
+    $conexion->query("ALTER TABLE rutina_ejercicios ADD COLUMN dia_id INT DEFAULT NULL AFTER rutina_id");
+}
 
 $checkVideoCol = $conexion->query("SHOW COLUMNS FROM rutina_ejercicios LIKE 'video_url'");
 if ($checkVideoCol && $checkVideoCol->num_rows == 0) {

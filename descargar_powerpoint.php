@@ -95,8 +95,7 @@ $slidesData = [
             'Hero Banner de Alto Impacto: Acceso inmediato a la creacion de rutinas, dietas y catalogo.',
             'Barra de Metricas y Beneficios: Resumen visual de caracteristicas (1 Clic WhatsApp, Calculo Automatico, PDF).',
             'Flujo Guiado de Trabajo: Explicacion clara del proceso en 3 pasos: Crear plan -> Calcular -> Enviar.',
-            'Navegacion Academica Integrada: Enlaces directos para descargar la Memoria PDF y la Presentacion PowerPoint.',
-            'Diseño Totalmente Responsivo: Adaptabilidad fluida para pantallas moviles, tabletas y ordenadores.'
+            'Navegacion Academica Integrada: Enlaces directos para descargar la Memoria PDF y la Presentacion PowerPoint.'
         ]
     ],
     [
